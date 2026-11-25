@@ -1,0 +1,46 @@
+# Nightly snapshot of the collected data (photos + confirmations) into the same disk's backups/ folder, 7 kept.
+# Protects against accidental deletion or a bad release. For off-server copies: python ml/pull_collected.py.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: isolate-backup
+spec:
+  schedule: "17 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: backup
+              image: ghcr.io/saipavaniv/isolate
+              command:
+                - sh
+                - -c
+                - |
+                  set -e; cd /srv/isolate/data; mkdir -p backups
+                  tar --exclude=./backups -czf backups/isolate-$(date +%Y%m%d).tgz .
+                  ls -1t backups/isolate-*.tgz | tail -n +8 | xargs -r rm -f
+                  ls -lh backups
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 20m, memory: 64Mi}
+                limits: {cpu: 500m, memory: 256Mi}
+              volumeMounts: [{name: data, mountPath: /srv/isolate/data}]
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: isolate-data}

@@ -1,0 +1,21 @@
+# Redis only accepts connections from the Isolate app. The app only receives traffic on its HTTP port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-only-from-app
+spec:
+  podSelector: {matchLabels: {app: isolate-redis}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: isolate}}}]
+      ports: [{port: 6379}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-http-only
+spec:
+  podSelector: {matchLabels: {app: isolate}}
+  policyTypes: [Ingress]
+  ingress:
+    - ports: [{port: 8000}]

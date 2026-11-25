@@ -44,6 +44,11 @@ runs/kb_eval/*
 !runs/kb_eval/calibration.json
 !runs/kb_eval/metrics.json
 
+# Model registry and experiment log (MLOps provenance)
+!runs/registry.json
+!runs/experiments.jsonl
+mlruns/
+
 # Reasoning model files
 !runs/reasoning/
 runs/reasoning/*
@@ -57,3 +62,6 @@ runs/reasoning/*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Kubernetes server-local config
+isolate-config/

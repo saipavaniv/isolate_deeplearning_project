@@ -1,0 +1,39 @@
+# Free uptime monitor: checks the live app every 30 minutes and opens a GitHub issue if it is down
+# (GitHub e-mails you about new issues). Closes the issue again when the app is back.
+name: uptime
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe /readyz
+        id: probe
+        env:
+          URL: ${{ secrets.PUBLIC_URL }}
+        run: |
+          if [ -z "$URL" ]; then echo "state=skip" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for i in 1 2 3; do
+            if curl -fsS --max-time 20 "$URL/readyz"; then echo "state=up" >> "$GITHUB_OUTPUT"; exit 0; fi; sleep 20
+          done
+          echo "state=down" >> "$GITHUB_OUTPUT"
+      - name: Open or close the incident issue
+        if: steps.probe.outputs.state != 'skip'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const state = '${{ steps.probe.outputs.state }}';
+            const title = 'Isolate is down';
+            const open = (await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'incident' })).data
+              .filter(i => i.title === title);
+            if (state === 'down' && !open.length)
+              await github.rest.issues.create({ ...context.repo, title, labels: ['incident'],
+                body: `The uptime check could not reach /readyz at ${new Date().toISOString()}.\n\nOn the server: \`sudo k3s kubectl -n isolate get pods\` and \`sudo k3s kubectl -n isolate logs deploy/isolate --tail=100\`.` });
+            if (state === 'up') for (const i of open) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: `Back up at ${new Date().toISOString()}.` });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }

@@ -1,0 +1,10 @@
+# Photos + user confirmations (the training data collected in production). k3s "local-path" = the server's disk.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: isolate-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 20Gi

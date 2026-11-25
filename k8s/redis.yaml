@@ -1,0 +1,47 @@
+# Redis: shared rate-limit counters (no persistence needed; counters are short-lived).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isolate-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: isolate-redis}
+  template:
+    metadata:
+      labels: {app: isolate-redis}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: redis
+          image: redis:7.4-alpine
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru", "--protected-mode", "no"]
+          ports: [{containerPort: 6379}]
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 96Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            exec: {command: [redis-cli, ping]}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: 6379}
+            periodSeconds: 20
+          volumeMounts: [{name: tmp, mountPath: /data}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isolate-redis
+spec:
+  selector: {app: isolate-redis}
+  ports: [{port: 6379, targetPort: 6379}]

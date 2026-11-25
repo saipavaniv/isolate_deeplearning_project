@@ -1,0 +1,13 @@
+# Cluster-wide (not part of the namespaced bundle). Applied once by deploy/oracle/setup-k3s.sh.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: EMAIL_PLACEHOLDER
+    privateKeySecretRef: {name: letsencrypt-account}
+    solvers:
+      - http01:
+          ingress: {ingressClassName: traefik}

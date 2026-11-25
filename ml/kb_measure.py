@@ -279,12 +279,13 @@ def seg_predict(img, weights):
     """U-Net (kb_seg_train.py) -> per-pixel probabilities (lawn, zone, disk) at image resolution.
     Test-time augmentation: average over 4 flips (another 'several looks before answering')."""
     import torch
-    if weights not in _seg:
+    key = (weights, os.path.getmtime(weights))       # a promoted model (new mtime) is picked up without a restart
+    if key not in _seg:
         ck = torch.load(weights, map_location='cpu', weights_only=False)
         import segmentation_models_pytorch as smp
         m = smp.Unet(ck['encoder'], encoder_weights=None, classes=3); m.load_state_dict(ck['state']); m.eval()
-        _seg[weights] = (m, ck['input'])
-    m, S = _seg[weights]
+        _seg.clear(); _seg[key] = (m, ck['input'])
+    m, S = _seg[key]
     H, W = img.shape[:2]; sc = S / max(H, W)
     im = cv2.resize(img, (round(W * sc), round(H * sc)), interpolation=cv2.INTER_AREA)
     h, w = im.shape[:2]

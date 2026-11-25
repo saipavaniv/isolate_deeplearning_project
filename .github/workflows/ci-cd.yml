@@ -1,0 +1,145 @@
+# CI/CD for Isolate.
+#   every push / PR : lint -> unit + API + MODEL REGRESSION tests -> Kubernetes manifest validation
+#   push to main    : build multi-arch image (amd64 + arm64) -> smoke-test the real container -> publish to GHCR
+#                     -> deploy to the k3s server over SSH (automatic rollback if the new version does not become ready)
+name: ci-cd
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PY: '3.12'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PY }}
+          cache: pip
+          cache-dependency-path: requirements-server.txt
+      - name: Install (CPU-only PyTorch, pinned versions)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchvision==0.29.2
+          pip install -r requirements-server.txt pytest httpx ruff
+      - name: Lint (syntax errors and undefined names)
+        run: ruff check --select E9,F63,F7,F82 app ml tests
+      - name: Tests (security, API, model regression)
+        run: pytest -q
+
+  k8s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes manifests
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          kubectl kustomize k8s > rendered.yaml
+          ./kubeconform -strict -summary -ignore-missing-schemas rendered.yaml
+
+  image:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, k8s]
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm          # native ARM runner: same CPU family as the Oracle Ampere server
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: img
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/isolate" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ steps.img.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
+      - name: Smoke-test the real container (must become ready and analyse a plate)
+        run: |
+          docker run -d --name smoke -p 8000:8000 ${{ steps.img.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+          for i in $(seq 1 90); do curl -fsS localhost:8000/readyz && break; sleep 2; done
+          curl -fsS localhost:8000/readyz
+          JOB=$(curl -fsS -F file=@app/static/samples/sample_colonies.jpg localhost:8000/api/analyze | python3 -c "import sys,json;print(json.load(sys.stdin)['job'])")
+          for i in $(seq 1 90); do S=$(curl -fsS localhost:8000/api/jobs/$JOB); echo "$S" | grep -q '"status":"running"' || break; sleep 2; done
+          echo "$S" | python3 -c "import sys,json;r=json.load(sys.stdin)['result'];print(r['kind'],r['result']['count']);assert r['kind']=='colony' and abs(r['result']['count']-24)<=2"
+          docker rm -f smoke
+      - name: Push
+        run: docker push ${{ steps.img.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+
+  publish:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    outputs:
+      tag: ${{ github.sha }}
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Multi-arch tag (:sha and :latest)
+        run: |
+          I=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/isolate
+          docker buildx imagetools create -t $I:${{ github.sha }} -t $I:latest $I:${{ github.sha }}-amd64 $I:${{ github.sha }}-arm64
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - name: Check that the server is configured
+        id: cfg
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then echo "No DEPLOY_HOST secret yet: image is published, deployment skipped (see DEPLOY.md)."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Deploy to k3s (rolls back automatically on failure)
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 "${USER:-ubuntu}@$HOST" \
+            "bash ~/isolate/deploy/oracle/redeploy.sh ${{ github.sha }}"
+      - name: Public health check
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          URL: ${{ secrets.PUBLIC_URL }}
+        run: |
+          [ -z "$URL" ] && exit 0
+          for i in $(seq 1 30); do curl -fsS "$URL/readyz" && exit 0; sleep 10; done; exit 1

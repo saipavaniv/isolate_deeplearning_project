@@ -1,0 +1,50 @@
+{
+  "colony": {
+    "version": 1,
+    "sha256": "bdf2a7188d644a0b957885d27ec01aa6479abad13d500c6fc1d3becb632c5b17",
+    "registered": "2026-11-25 07:44:17",
+    "metrics": {
+      "images": 83,
+      "MAE": 5.19,
+      "median_AE": 2.0,
+      "MAPE_pct": 5.32,
+      "bias": -0.2,
+      "within_5pct": 0.723,
+      "within_10pct": 0.807,
+      "within_1_or_5pct": 0.771,
+      "pearson_r": 0.9965
+    },
+    "note": "initial model (original training run)",
+    "previous_backup": null,
+    "history": []
+  },
+  "zones": {
+    "version": 1,
+    "sha256": "39b7bf5b5aaffb03122c59cc097daf27087ed0d1e3ab4ec494b6b58252582a43",
+    "registered": "2026-11-25 07:44:17",
+    "metrics": {
+      "plates": 90,
+      "disks": 1412,
+      "disk_detection_recall": 0.9547,
+      "measured": 1347,
+      "lower_bound_flagged": 1,
+      "MAE_mm": 1.08,
+      "median_abs_err_mm": 0.6,
+      "within_1mm": 0.659,
+      "within_2mm": 0.853,
+      "within_3mm": 0.935,
+      "SIR_agreement": 0.887,
+      "very_major_errors": 36,
+      "major_errors": 50,
+      "SIR_agreement_same_breakpoints": 0.956,
+      "VME_rate_same_breakpoints": 0.0419,
+      "ME_rate_same_breakpoints": 0.0169,
+      "SIR_agreement_outside_1mm_of_breakpoint": 0.981,
+      "borderline_flagged": 73,
+      "MAE_no_overlap_no_edge": 0.99
+    },
+    "note": "initial model (original training run)",
+    "previous_backup": null,
+    "history": []
+  }
+}

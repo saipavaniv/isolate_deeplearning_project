@@ -1,0 +1,19 @@
+# kubectl apply -k k8s      (the server uses an overlay that sets the host name and image tag: deploy/oracle/)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: isolate
+resources:
+  - namespace.yaml
+  - config.yaml
+  - storage.yaml
+  - redis.yaml
+  - app.yaml
+  - ingress.yaml
+  - networkpolicy.yaml
+  - backup-cronjob.yaml
+images:
+  - name: ghcr.io/saipavaniv/isolate
+    newTag: latest
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: isolate

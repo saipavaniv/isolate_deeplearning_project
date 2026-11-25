@@ -24,7 +24,7 @@ so the model learns expert interpretation and does not discover new biology. Dec
 
 ## 2. Calibrated probabilities instead of a hard S / I / R
 Each call comes with P(S), P(I) and P(R), computed from this system's own measured error (fitted on training plates,
-checked on 6,970 held-out readings):
+checked on 1,394 held-out test disks, each scored at 5 breakpoint levels):
 - when it says >= 90 % sure (91 % of readings) it is right **99.2 %** of the time
 - the remaining 9 % are flagged "borderline, confirm"; those really are the hard ones (74 % accuracy)
 - probabilities are calibrated (predicted 0.99 -> observed 0.99; predicted 0.29 -> observed 0.36)

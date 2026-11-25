@@ -1,0 +1,18 @@
+# Exact versions for the server image and CI (same versions as the training laptop: Python 3.12).
+# torch/torchvision are installed first from the PyTorch CPU index (see Dockerfile), so no CUDA download.
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.218
+segmentation-models-pytorch==0.6.0
+timm==1.0.31
+opencv-python==5.1.0.95
+numpy==2.5.4
+pillow==13.0.0
+scipy==1.18.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+pandas==3.1.1
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+redis==8.2.0

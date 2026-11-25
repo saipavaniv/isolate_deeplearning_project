@@ -1,0 +1,92 @@
+# The Isolate web app + models.
+# replicas: 1 and strategy Recreate on purpose: analyses are CPU-bound and queued in-process, and the data volume is
+# ReadWriteOnce. Reliability comes from probes, automatic restarts and the CI rollback, not from extra replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isolate
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: isolate}
+  template:
+    metadata:
+      labels: {app: isolate}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        # models come from the image (trained on the laptop, tested in CI); copy them to a writable volume
+        - name: models
+          image: ghcr.io/saipavaniv/isolate
+          command: ["sh", "-c", "cp -a /srv/isolate/runs-baked/. /srv/isolate/runs/ && ls /srv/isolate/runs"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: runs, mountPath: /srv/isolate/runs}]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+      containers:
+        - name: app
+          image: ghcr.io/saipavaniv/isolate
+          ports: [{name: http, containerPort: 8000}]
+          envFrom:
+            - configMapRef: {name: isolate-config}
+            - secretRef: {name: isolate-secrets, optional: true}
+          env:
+            - {name: YOLO_CONFIG_DIR, value: /tmp/ultralytics}
+            - {name: MPLCONFIGDIR, value: /tmp/matplotlib}
+            - {name: TORCH_HOME, value: /tmp/torch}
+          resources:
+            requests: {cpu: 500m, memory: 1536Mi}
+            limits: {cpu: "2", memory: 3Gi}          # peak measured: 1.25 GB during an analysis
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          startupProbe:                            # model load + warm-up analysis: allow up to 5 minutes
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:                           # restart the container if the process hangs
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          volumeMounts:
+            - {name: data, mountPath: /srv/isolate/data}
+            - {name: runs, mountPath: /srv/isolate/runs}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: isolate-data}
+        - name: runs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {sizeLimit: 2Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isolate
+spec:
+  selector: {app: isolate}
+  ports: [{name: http, port: 80, targetPort: http}]

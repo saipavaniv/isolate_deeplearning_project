@@ -23,7 +23,7 @@ async function api(path, opts = {}, raw = false) {
 const postJSON = (p, body) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 /* ------------------------------------------------------------ state */
-const BUILD = '2026-11-25.4';                 // must match BUILD in server.py
+const BUILD = '2026-11-25.5';                 // must match BUILD in server.py
 const S = { queue: [], cur: -1, meta: null, edit: null, showMarks: true, busy: false };
 const ABX_NAMES = {};
 
@@ -222,7 +222,7 @@ async function retype(it, kind) {
       ({ job } = await api(`/api/reanalyze/${it.iid}`, { method: 'POST', body: fd }));
     }
     S.edit = null; it.status = 'running'; it.pred = null; it.verified = false; it.kb = { ids: {}, species: '', overrides: {} }; it.reason = null; refresh(it);
-    await follow(it, job); toast('Got it. Isolate will remember this for similar plates.', 4000);
+    await follow(it, job); toast('Re-read as you said. Confirm the result and Isolate will remember it for similar plates.', 5000);
   } catch (e) { toast(e.message); }
 }
 function renderRejected(it) {
@@ -756,8 +756,12 @@ function renderData() {
     <div class="trainrow">
       <div><h3>Fine-tune on your plates</h3>
         <p class="sub">Colony model last updated ${when(pool.last_training?.colony)}, zone model ${when(pool.last_training?.zones)}.
-        Training runs on this computer in the background (about an hour for colonies) and keeps a backup of the old model.</p></div>
-      <div class="btnrow">${trainBtn('colony', `Train colony model (${vk.colony || 0})`, vk.colony || 0)}${trainBtn('zones', `Train zone model (${vk.kb || 0})`, vk.kb || 0)}
+        ${S.meta?.training_available === false
+          ? `This server does not hold the original training set, so fine-tuning runs on the training computer:
+             <code>python ml/pull_collected.py ${esc(location.origin)} &lt;admin key&gt;</code>, then <code>python ml/finetune_collected.py colony</code>, then push.
+             Running models: ${Object.entries(S.meta.model_versions || {}).map(([k, v]) => v?.version ? `${k} v${v.version}` : '').filter(Boolean).join(', ')}.`
+          : 'Training runs on this computer in the background (about an hour for colonies) and keeps a backup of the old model.'}</p></div>
+      <div class="btnrow">${S.meta?.training_available === false ? '' : trainBtn('colony', `Train colony model (${vk.colony || 0})`, vk.colony || 0) + trainBtn('zones', `Train zone model (${vk.kb || 0})`, vk.kb || 0)}
         <button class="btn small ghost" id="exportData" ${pool.verified ? '' : 'disabled'}>Download confirmed plates</button></div>
     </div>
     ${t && (t.running || t.log_tail) ? `<div class="trainlog"><p class="sub">${t.running ? `Training the ${t.kind === 'colony' ? 'colony' : 'zone'} model…`

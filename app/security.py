@@ -36,10 +36,11 @@ LIMITS = {                                                           # (requests
 MAX_QUEUED_PER_IP = int(ENV('ISOLATE_MAX_QUEUED_PER_IP', '25'))
 MAX_QUEUED_TOTAL = int(ENV('ISOLATE_MAX_QUEUED', '200'))
 
-os.makedirs(f'{ROOT}/data', exist_ok=True)
+DATA = os.environ.get('ISOLATE_DATA_DIR') or f'{ROOT}/data'
+os.makedirs(DATA, exist_ok=True)
 log = logging.getLogger('isolate.security')
 if not log.handlers:
-    h = logging.FileHandler(f'{ROOT}/data/security.log', encoding='utf-8')
+    h = logging.FileHandler(f'{DATA}/security.log', encoding='utf-8')
     h.setFormatter(logging.Formatter('%(asctime)s %(message)s')); log.addHandler(h); log.setLevel(logging.INFO)
 
 def audit(event, ip, **kw):
@@ -48,13 +49,26 @@ def audit(event, ip, **kw):
 # ------------------------------------------------------------------ client identity
 def client_ip(request: Request):
     if TRUST_PROXY:
-        xff = request.headers.get('x-forwarded-for', '')
-        if xff: return xff.split(',')[0].strip()[:64]
+        # the RIGHTMOST address was added by our own proxy (Traefik / Caddy); anything left of it is client-supplied
+        # and could be forged to dodge rate limits, so it is ignored
+        xff = [p.strip() for p in request.headers.get('x-forwarded-for', '').split(',') if p.strip()]
+        if xff: return xff[-1][:64]
     return (request.client.host if request.client else 'unknown')[:64]
 
 def is_local(ip):
     try: return ipaddress.ip_address(ip).is_loopback
     except ValueError: return ip in ('localhost', 'testclient')
+
+def is_internal(request: Request):
+    """direct connection from inside the cluster / this machine (not through the public ingress)"""
+    if request.headers.get('x-forwarded-for'): return False
+    ip = request.client.host if request.client else ''
+    try: a = ipaddress.ip_address(ip); return a.is_loopback or a.is_private
+    except ValueError: return ip in ('localhost', 'testclient')
+
+def has_admin_token(request: Request):
+    tok = request.headers.get('x-admin-token', '')
+    return bool(ADMIN_TOKEN and tok and hmac.compare_digest(tok.encode(), ADMIN_TOKEN.encode()))
 
 # ------------------------------------------------------------------ rate limiting
 class _MemoryLimiter:

@@ -10,6 +10,7 @@ Safe by design:
    AND on your held-out plates. The old model is kept in runs/backup/ either way."""
 import os, sys, json, glob, shutil, time, random
 import cv2, numpy as np
+import registry
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); sys.path.insert(0, HERE)
 STORE = f'{ROOT}/data/collected'
 
@@ -62,8 +63,8 @@ def colony(hours):
     from ultralytics import YOLO
     cur = f'{ROOT}/runs/colony_det/weights/best.pt'
     m = YOLO(cur)
-    m.train(data=yml, imgsz=640, epochs=100, time=hours, batch=16, device='cpu', workers=min(4, os.cpu_count() or 2),
-            lr0=0.002, warmup_epochs=0, degrees=15, flipud=.5, fliplr=.5, scale=.4, hsv_h=.08, hsv_s=.7, hsv_v=.45, mosaic=1.0,
+    m.train(data=yml, imgsz=640, epochs=100, time=hours, batch=int(os.environ.get('ISOLATE_BATCH', 16)), device='cpu', workers=min(4, os.cpu_count() or 2),
+            optimizer='AdamW', lr0=0.0005, warmup_epochs=0, degrees=15, flipud=.5, fliplr=.5, scale=.4, hsv_h=.08, hsv_s=.7, hsv_v=.45, mosaic=1.0,
             close_mosaic=3, max_det=1500, project=f'{ROOT}/runs', name='colony_finetune', exist_ok=True, plots=False)
     new = f'{ROOT}/runs/colony_finetune/weights/best.pt'
     # ---- compare old vs new on the ORIGINAL test plates and on held-out user plates
@@ -79,10 +80,15 @@ def colony(hours):
     o1, o2 = score(cur); n1, n2 = score(new)
     print(f'original test plates: old {100*o1:.2f}%  new {100*n1:.2f}% error | your held-out plates: old {o2 and 100*o2}  new {n2 and 100*n2}')
     better = n1 <= o1 * 1.02 and (n2 is None or o2 is None or n2 <= o2)
+    m = dict(test_mape_old=o1, test_mape_new=n1, user_mape_old=o2, user_mape_new=n2, verified_plates=len(tr), held_out=len(ho))
+    registry.current('colony')                                   # make sure the model being replaced is on record
     if better:
-        print('Backup of old model:', backup(cur)); shutil.copy2(new, cur); print('NEW MODEL INSTALLED. Restart the app to use it.')
+        b = backup(cur); print('Backup of old model:', b); shutil.copy2(new, cur)
+        e = registry.register('colony', {k: v for k, v in m.items() if v is not None}, note='fine-tuned on verified plates', backup=b)
+        print(f"NEW MODEL INSTALLED as colony v{e['version']}. The app reloads it automatically; commit and push runs/ to deploy it.")
     else:
         print('New model was not better, so the current model was kept.')
+    registry.log_run('colony', dict(hours=hours, batch=int(os.environ.get('ISOLATE_BATCH', 16)), lr0=0.0005), m, better)
 
 # ------------------------------------------------------------------ zones
 def zones(epochs):
@@ -124,11 +130,15 @@ def zones(epochs):
         return float(np.mean(e)) if e else None
     o, n = err(cur), err(new)
     print(f'held-out verified plates: old {o} mm, new {n} mm')
-    if o is None or (n is not None and n <= o):
-        print('Backup of old model:', backup(cur)); shutil.copy2(new, cur)
-        print('NEW MODEL INSTALLED. Run python ml\\kb_eval.py to re-check the original test plates, then restart the app.')
+    better = o is None or (n is not None and n <= o)
+    registry.current('zones')
+    if better:
+        b = backup(cur); print('Backup of old model:', b); shutil.copy2(new, cur)
+        e = registry.register('zones', {'user_mae_mm_old': o, 'user_mae_mm_new': n, 'verified_plates': len(tr)}, note='fine-tuned on verified plates', backup=b)
+        print(f"NEW MODEL INSTALLED as zones v{e['version']}. Run python ml\\kb_eval.py to re-check the original test plates, then commit and push runs/.")
     else:
         print('New model was not better, so the current model was kept.')
+    registry.log_run('zones', dict(epochs=epochs, lr=2e-4), {'user_mae_mm_old': o, 'user_mae_mm_new': n, 'verified_plates': len(tr)}, better)
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'colony'

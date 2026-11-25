@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: isolate-config
+data:
+  ISOLATE_TRUST_PROXY: "1"            # behind Traefik: rate limits see the real client IP
+  ISOLATE_RATE_UPLOAD: "30"
+  ISOLATE_RATE_API: "600"
+  ISOLATE_RATE_ADMIN: "20"
+  ISOLATE_MAX_UPLOAD_MB: "25"
+  ISOLATE_MAX_QUEUED_PER_IP: "25"
+  REDIS_URL: redis://isolate-redis:6379/0
+  ISOLATE_DATA_DIR: /srv/isolate/data
+  OMP_NUM_THREADS: "2"
+# The admin key lives in a Secret created by deploy/oracle/setup-k3s.sh (never committed):
+#   kubectl -n isolate create secret generic isolate-secrets --from-literal=ISOLATE_ADMIN_TOKEN=...

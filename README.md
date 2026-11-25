@@ -108,11 +108,13 @@ On by default, no setup needed on your laptop:
 | No API explorer (`/docs`), no stack traces sent to other machines, audit log in `data/security.log` | Information leaks. Refusals are recorded for review. |
 | Removed photos are moved to `data/removed/`, never deleted | Accidental loss |
 
-## Deploy (server or cloud VM)
+## Deploy (free, always on) and MLOps
 
-1. Copy the project to the server, including `runs/` with the trained models.
-2. `cp .env.example .env` and set `ISOLATE_ADMIN_TOKEN` and `ISOLATE_ALLOWED_HOSTS`.
-3. `sudo chown -R 10001 data runs` (the app runs as user 10001), then `docker compose up -d --build`: starts the app and Redis. Redis is not exposed to the internet.
-4. Put HTTPS in front (Caddy: `isolate.example.edu { reverse_proxy localhost:8000 }`). The phone camera needs HTTPS.
+See **[DEPLOY.md](DEPLOY.md)**. In short:
+- Oracle Cloud Always Free ARM server running Kubernetes (k3s), with HTTPS and an admin key.
+- GitHub Actions: tests (including model regression on known plates), multi-arch Docker image, smoke test of the real
+  container, deployment with automatic rollback, and an uptime monitor every 30 minutes.
+- MLOps: model registry with versions and fingerprints, experiment log (MLflow optional), production quality metrics
+  at `/metrics`, and a pull → fine-tune → gate → push loop.
 
-The container runs as a non-root user with a read-only file system. Only `data/` (photos and confirmations) is writable and kept between updates.
+Run tests locally: `pip install pytest httpx` then `pytest`.

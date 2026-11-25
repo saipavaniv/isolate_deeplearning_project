@@ -14,10 +14,11 @@ NORM_PLATE = 1150; TILE = 640; STRIDE = 480
 _model = {}
 
 def load(weights):
-    if weights not in _model:
+    key = (weights, os.path.getmtime(weights))       # a promoted model (new mtime) is picked up without a restart
+    if key not in _model:
         from ultralytics import YOLO
-        _model[weights] = YOLO(weights)
-    return _model[weights]
+        _model.clear(); _model[key] = YOLO(weights)
+    return _model[key]
 
 def find_plate(img):
     H, W = img.shape[:2]; f = 600 / max(H, W)

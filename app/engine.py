@@ -13,7 +13,8 @@ import kb_reasoning as KR
 COLONY_W = f'{ROOT}/runs/colony_det/weights/best.pt'
 SEG_W = f'{ROOT}/runs/kb_seg/best.pt'
 RD = f'{ROOT}/runs/reasoning'
-STORE = f'{ROOT}/data/collected'
+DATA = os.environ.get('ISOLATE_DATA_DIR') or f'{ROOT}/data'   # photos, confirmations, logs (a volume in Docker / Kubernetes)
+STORE = f'{DATA}/collected'
 MAX_SIDE = 4000
 _lock = threading.Lock()          # models run one image at a time (CPU)
 
@@ -89,7 +90,7 @@ def classify(img):
     return out
 
 # ------------------------------------------------------------------ plate-type memory (learns from "wrong plate type" corrections)
-TYPE_MEM = f'{ROOT}/data/plate_type_memory.jsonl'
+TYPE_MEM = f'{DATA}/plate_type_memory.jsonl'
 def _type_features(cl):
     i = cl.get('disk_check') or {}
     g = lambda k, d=0.0: float(i.get(k) if i.get(k) is not None else d)
@@ -124,16 +125,24 @@ def _recall_type(f, radius=0.12):
                      f"{'a colony plate' if k == 'colony' else 'an antibiotic plate'}.")
 
 def plate_type_feedback(iid, kind):
-    """user says: this photo is a colony / antibiotic plate. Stored with the photo and in the memory used by classify()."""
+    """user says: this photo is a colony / antibiotic plate. Stored with the photo now; it enters the shared memory used by
+    classify() only when the user CONFIRMS the corrected result (verify), so random clicks cannot poison the classifier."""
     d = item_dir(iid); pred = _json(f'{d}/prediction.json') or {}
     cl = pred.get('classification') or {}
     f = cl.get('features') or _type_features(cl)
     model = cl.get('model_kind') or cl.get('kind')
     rec = dict(item=iid, kind=kind, model_said=model, features=f, t=time.time())
     json.dump(rec, open(f'{d}/plate_type.json', 'w'))
-    os.makedirs(os.path.dirname(TYPE_MEM), exist_ok=True)
-    with open(TYPE_MEM, 'a', encoding='utf-8') as fh: fh.write(json.dumps(rec) + '\n')
     return rec
+
+def _remember_type(d, confirmed_kind):
+    """called on verify: a corrected plate whose result the user confirmed becomes a memory entry"""
+    rec = _json(f'{d}/plate_type.json')
+    if not rec or rec.get('remembered') or rec.get('kind') != confirmed_kind: return False
+    os.makedirs(os.path.dirname(TYPE_MEM), exist_ok=True)
+    with open(TYPE_MEM, 'a', encoding='utf-8') as fh: fh.write(json.dumps({k: v for k, v in rec.items() if k != 'remembered'}) + '\n')
+    rec['remembered'] = time.time(); json.dump(rec, open(f'{d}/plate_type.json', 'w'))
+    return True
 
 # ------------------------------------------------------------------ analysis
 def analyze(iid, mode, opts, report):
@@ -164,7 +173,7 @@ def analyze(iid, mode, opts, report):
             kind = mode
             notice = dict(type='corrected', asked=mode, used=kind,
                           text=f"Read as {'a colony plate' if mode == 'colony' else 'an antibiotic plate'}, as you said. "
-                               "Isolate will remember this for similar-looking plates.")
+                               "When you confirm the result, Isolate will remember this for similar-looking plates.")
         elif opts.get('force') and mode in ('colony', 'kb'):
             kind = mode
             if mode == 'kb' and cl['kind'] != 'kb':
@@ -435,7 +444,8 @@ def verify(iid, payload):
                    mean_adjustment_mm=round(float(np.mean(diffs)), 2) if diffs else 0)
     payload['comparison'] = cmp
     json.dump(payload, open(f'{d}/verified.json', 'w'), default=float)
-    return dict(saved=True, comparison=cmp, training_pool=pool_stats())
+    payload['learned_plate_type'] = _remember_type(d, pred['kind'])
+    return dict(saved=True, comparison=cmp, training_pool=pool_stats(), learned_plate_type=payload['learned_plate_type'])
 
 def _last_training():
     """when each model file last changed = last promotion of a fine-tuned model (or the original training)"""
