@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Isolate · plate reader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%234B3A8F' stroke-width='3'/%3E%3Ccircle cx='12' cy='13' r='2.5' fill='%23C9892B'/%3E%3Ccircle cx='19' cy='18' r='2' fill='%23C9892B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="bar">
+  <button class="wordmark" id="homeBtn" aria-label="Isolate, new analysis">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="13" r="2.4" class="dot"/><circle cx="19.5" cy="18" r="1.9" class="dot"/><circle cx="14" cy="21" r="1.3" class="dot"/></svg>
+    <span>Isolate</span>
+  </button>
+  <nav>
+    <button class="link" id="newBtn">New analysis</button>
+    <button class="link" id="libraryBtn">Training data</button>
+    <button class="link" id="accuracyBtn">How accurate is it?</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="view home">
+    <div class="intro">
+      <h1>Count colonies and read inhibition zones from a photo.</h1>
+      <p class="lede">Isolate looks at every plate several times before it answers, tells you where it is unsure, and learns from each correction you confirm.</p>
+
+      <fieldset class="modes" id="modes">
+        <legend class="sr">What is on the plate?</legend>
+        <label class="mode"><input type="radio" name="mode" value="auto" checked>
+          <span class="mode-title">Detect automatically</span>
+          <span class="mode-desc">Recognises colony plates and disk-diffusion plates on its own.</span></label>
+        <label class="mode"><input type="radio" name="mode" value="colony">
+          <span class="mode-title">Colony count</span>
+          <span class="mode-desc">Counts colonies, with quadrant counts, a 95% range and CFU/mL.</span></label>
+        <label class="mode"><input type="radio" name="mode" value="kb">
+          <span class="mode-title">Antibiotic zones</span>
+          <span class="mode-desc">Kirby–Bauer: clear and outer zone edges, S / I / R and resistance mechanisms.</span></label>
+      </fieldset>
+
+      <details class="labdetails">
+        <summary>Lab details <span>optional</span></summary>
+        <div class="grid3">
+          <label>Dilution<input id="dilution" inputmode="decimal" placeholder="1e-3"></label>
+          <label>Plated volume (mL)<input id="volume" inputmode="decimal" placeholder="0.1"></label>
+          <label>Plate diameter (mm)<input id="plateMm" inputmode="decimal" placeholder="90"></label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <label class="btn primary" tabindex="0" id="uploadLbl">Upload photos<input type="file" id="fileInput" accept="image/*" multiple hidden></label>
+        <button class="btn" id="cameraBtn">Use camera</button>
+        <input type="file" id="nativeCam" accept="image/*" capture="environment" hidden>
+      </div>
+      <p class="hint">Shoot straight down with the whole dish in frame. Several photos can be added at once.</p>
+      <p class="samples">No plate at hand? Try a sample:
+        <button class="linkbtn" data-sample="sample_colonies.jpg">colony plate</button>
+        <button class="linkbtn" data-sample="sample_zones.jpg">antibiotic plate</button></p>
+    </div>
+
+    <div class="dropstage" id="drop" tabindex="-1">
+      <div class="lightbox" aria-hidden="true">
+        <svg class="demo" viewBox="0 0 400 400" id="demo"></svg>
+      </div>
+      <p class="drophint">Drop plate photos anywhere</p>
+    </div>
+
+  </section>
+
+  <!-- WORKSPACE -->
+  <section id="work" class="view work" hidden>
+    <div class="stage" id="stage">
+      <div class="viewport" id="viewport">
+        <div class="canvas" id="canvas">
+          <img id="plateImg" alt="Plate photo" draggable="false">
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="analysing" id="analysing" hidden><div class="scanring"></div></div>
+      </div>
+      <div class="tools" id="tools">
+        <div class="toolgroup" id="editTools" hidden></div>
+        <div class="toolgroup pager" id="pager" hidden>
+          <button class="icon" id="prevPhoto" aria-label="Previous photo">‹</button>
+          <span class="pagecount" id="pageCount" aria-live="polite"></span>
+          <button class="icon" id="nextPhoto" aria-label="Next photo">›</button>
+        </div>
+        <div class="toolgroup">
+          <button class="icon" id="zoomOut" aria-label="Zoom out">−</button>
+          <button class="icon wide" id="zoomFit" aria-label="Fit to screen">Fit</button>
+          <button class="icon" id="zoomIn" aria-label="Zoom in">+</button>
+          <button class="icon wide" id="toggleOverlay" aria-pressed="true">Marks</button>
+        </div>
+        <div class="toolgroup"><button class="icon wide" id="addMore" aria-label="Add more photos">Add photos</button></div>
+      </div>
+      <p class="stagehint" id="stageHint" hidden></p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </section>
+</main>
+
+<dialog id="camera" class="sheet camera">
+  <div class="camwrap">
+    <video id="video" playsinline muted></video>
+    <svg class="guide" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><circle cx="50" cy="50" r="42"/></svg>
+    <div class="cammeter" id="camMeter"><span id="camMeterText">Starting camera…</span><i id="camMeterBar"></i></div>
+  </div>
+  <div class="camactions">
+    <button class="btn" id="camClose">Cancel</button>
+    <button class="shutter" id="camShoot" aria-label="Take photo"></button>
+    <button class="btn" id="camSwitch">Switch camera</button>
+  </div>
+</dialog>
+
+<dialog id="library" class="sheet data">
+  <div class="sheethead"><h2>Training data</h2><button class="icon" data-close aria-label="Close">×</button></div>
+  <p class="muted">Every photo you analyse is stored on this computer. Plates you confirm become ground truth and are used the next time the models are fine-tuned.
+    A new model only replaces the current one if it scores at least as well on the original test plates.</p>
+  <div class="adminkey" id="adminKey" hidden>
+    <label>Admin key<input type="password" id="adminKeyInput" autocomplete="off" placeholder="Set by ISOLATE_ADMIN_TOKEN"></label>
+    <button class="btn small" id="adminKeySave">Unlock</button>
+  </div>
+  <div id="dataBody"></div>
+</dialog>
+
+<dialog id="accuracy" class="sheet">
+  <div class="sheethead"><h2>How accurate is it?</h2><button class="icon" data-close aria-label="Close">×</button></div>
+  <div id="accBody"></div>
+</dialog>
+
+<div class="dropveil" id="dropveil" hidden><p>Release to analyse</p></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/app.js" type="module"></script>
+</body>
+</html>

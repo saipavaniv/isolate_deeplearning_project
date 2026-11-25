@@ -1,0 +1,49 @@
+{
+ "train": {
+  "plates": 135,
+  "disks": 2123,
+  "disk_detection_recall": 0.9477,
+  "measured": 2004,
+  "lower_bound_flagged": 8,
+  "MAE_mm": 0.91,
+  "median_abs_err_mm": 0.6,
+  "within_1mm": 0.692,
+  "within_2mm": 0.894,
+  "within_3mm": 0.967,
+  "SIR_agreement": 0.89,
+  "very_major_errors": 53,
+  "major_errors": 78,
+  "SIR_agreement_same_breakpoints": 0.963,
+  "VME_rate_same_breakpoints": 0.0328,
+  "ME_rate_same_breakpoints": 0.0104,
+  "SIR_agreement_outside_1mm_of_breakpoint": 0.986,
+  "borderline_flagged": 93,
+  "MAE_no_overlap_no_edge": 0.81
+ },
+ "test": {
+  "plates": 90,
+  "disks": 1412,
+  "disk_detection_recall": 0.9547,
+  "measured": 1347,
+  "lower_bound_flagged": 1,
+  "MAE_mm": 1.08,
+  "median_abs_err_mm": 0.6,
+  "within_1mm": 0.659,
+  "within_2mm": 0.853,
+  "within_3mm": 0.935,
+  "SIR_agreement": 0.887,
+  "very_major_errors": 36,
+  "major_errors": 50,
+  "SIR_agreement_same_breakpoints": 0.956,
+  "VME_rate_same_breakpoints": 0.0419,
+  "ME_rate_same_breakpoints": 0.0169,
+  "SIR_agreement_outside_1mm_of_breakpoint": 0.981,
+  "borderline_flagged": 73,
+  "MAE_no_overlap_no_edge": 0.99
+ },
+ "calibration": {
+  "a": 0.9707127383145976,
+  "b": -0.04474743117526077,
+  "n_train": 1548
+ }
+}

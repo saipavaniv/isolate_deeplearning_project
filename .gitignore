@@ -1,0 +1,59 @@
+# Python environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local data and collected images
+data/
+*.log
+
+# Training outputs: exclude everything by default
+runs/*
+
+# Colony detector: keep only required files
+!runs/colony_det/
+runs/colony_det/*
+!runs/colony_det/count_config.json
+!runs/colony_det/weights/
+runs/colony_det/weights/*
+!runs/colony_det/weights/best.pt
+
+# Segmentation model
+!runs/kb_seg/
+runs/kb_seg/*
+!runs/kb_seg/best.pt
+
+# App-required evaluation files
+!runs/colony_eval/
+runs/colony_eval/*
+!runs/colony_eval/metrics.json
+
+!runs/kb_eval/
+runs/kb_eval/*
+!runs/kb_eval/calibration.json
+!runs/kb_eval/metrics.json
+
+# Reasoning model files
+!runs/reasoning/
+runs/reasoning/*
+!runs/reasoning/*.json
+
+# Model and dataset archives
+*.tar
+*.zip
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/

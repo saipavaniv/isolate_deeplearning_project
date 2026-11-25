@@ -1,0 +1,25 @@
+# docker compose up -d --build     then open http://<server>:8000  (put HTTPS in front, e.g. Caddy or Nginx)
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      YOLO_CONFIG_DIR: /tmp
+      MPLCONFIGDIR: /tmp
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/srv/isolate/data                     # photos + your confirmations survive rebuilds
+      - ./runs:/srv/isolate/runs                     # models: fine-tuning from the app writes here
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped                          # not published: only the app can reach it

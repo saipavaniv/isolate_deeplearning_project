@@ -1,0 +1,128 @@
+{
+ "AK": {
+  "R": 25.0,
+  "S": 25.0,
+  "name": "Amikacin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 74
+ },
+ "AM10": {
+  "R": 14.0,
+  "S": 14.0,
+  "name": "Ampicillin (10ug)",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 114
+ },
+ "AMC": {
+  "R": 16.0,
+  "S": 16.0,
+  "name": "Amoxicillin/Clavulanic acid",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 114
+ },
+ "CAZ": {
+  "R": 19.0,
+  "S": 22.0,
+  "name": "Ceftazidim",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "CIP": {
+  "R": 22.0,
+  "S": 25.0,
+  "name": "Ciprofloxacin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 220
+ },
+ "CN": {
+  "R": 17.0,
+  "S": 17.0,
+  "name": "Gentamicin (10ug)",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 150
+ },
+ "CPD": {
+  "R": 21.0,
+  "S": 21.0,
+  "name": "Cefpodoxim",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "CRO": {
+  "R": 22.0,
+  "S": 25.0,
+  "name": "Ceftriaxon",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 114
+ },
+ "ETP": {
+  "R": 25.0,
+  "S": 25.0,
+  "name": "Ertapenem",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "F100": {
+  "R": 11.0,
+  "S": 11.0,
+  "name": "Nitrofurantoin (100ug)",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 114
+ },
+ "FEP": {
+  "R": 24.0,
+  "S": 27.0,
+  "name": "Cefepim",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "FF": {
+  "R": 24.0,
+  "S": 24.0,
+  "name": "Fosfomycin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 114
+ },
+ "FOX": {
+  "R": 19.0,
+  "S": 19.0,
+  "name": "Cefoxitin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "MEM": {
+  "R": 16.0,
+  "S": 22.0,
+  "name": "Meropenem",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "PEF": {
+  "R": 24.0,
+  "S": 24.0,
+  "name": "Pefloxacin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ },
+ "SXT": {
+  "R": 11.0,
+  "S": 14.0,
+  "name": "Sufamethoxazol-Trimethoprim",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 150
+ },
+ "TOB": {
+  "R": 24.0,
+  "S": 24.0,
+  "name": "Tobramycin",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 74
+ },
+ "TPZ": {
+  "R": 20.0,
+  "S": 20.0,
+  "name": "Piperacillin/Tazobactam",
+  "source": "EUCAST (Enterobacterales), from the dataset tables",
+  "n": 146
+ }
+}

@@ -1,0 +1,2059 @@
+{
+ "catalogue": {
+  "AMP": {
+   "name": "Ampicillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "AM",
+    "AMP",
+    "AM10",
+    "A"
+   ]
+  },
+  "SAM": {
+   "name": "Ampicillin-sulbactam",
+   "cls": "Penicillin + inhibitor",
+   "aliases": [
+    "SAM",
+    "A/S",
+    "AS",
+    "SAS"
+   ]
+  },
+  "AMC": {
+   "name": "Amoxicillin-clavulanic acid",
+   "cls": "Penicillin + inhibitor",
+   "aliases": [
+    "AMC",
+    "AUG",
+    "AMC30",
+    "AC"
+   ]
+  },
+  "PIP": {
+   "name": "Piperacillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "PIP",
+    "PRL",
+    "PI",
+    "PC"
+   ]
+  },
+  "TZP": {
+   "name": "Piperacillin-tazobactam",
+   "cls": "Penicillin + inhibitor",
+   "aliases": [
+    "TZP",
+    "TPZ",
+    "PIT",
+    "PTZ",
+    "PT"
+   ]
+  },
+  "TCC": {
+   "name": "Ticarcillin-clavulanic acid",
+   "cls": "Penicillin + inhibitor",
+   "aliases": [
+    "TIM",
+    "TCC",
+    "TTC"
+   ]
+  },
+  "TEM": {
+   "name": "Temocillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "TEM",
+    "TMO"
+   ]
+  },
+  "MEC": {
+   "name": "Mecillinam",
+   "cls": "Penicillin",
+   "aliases": [
+    "MEL",
+    "MEC"
+   ]
+  },
+  "P": {
+   "name": "Benzylpenicillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "P",
+    "PEN",
+    "PG"
+   ]
+  },
+  "OX": {
+   "name": "Oxacillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "OX",
+    "OXA"
+   ]
+  },
+  "CB": {
+   "name": "Carbenicillin",
+   "cls": "Penicillin",
+   "aliases": [
+    "CB",
+    "CAR"
+   ]
+  },
+  "KF": {
+   "name": "Cefalotin (cephalothin)",
+   "cls": "Cephalosporin, 1st gen",
+   "aliases": [
+    "KF",
+    "CF",
+    "CEP",
+    "CR"
+   ]
+  },
+  "LEX": {
+   "name": "Cefalexin",
+   "cls": "Cephalosporin, 1st gen",
+   "aliases": [
+    "LEX",
+    "CN30",
+    "CFX"
+   ]
+  },
+  "CZO": {
+   "name": "Cefazolin",
+   "cls": "Cephalosporin, 1st gen",
+   "aliases": [
+    "KZ",
+    "CZ",
+    "CZO",
+    "CFZ"
+   ]
+  },
+  "CXM": {
+   "name": "Cefuroxime",
+   "cls": "Cephalosporin, 2nd gen",
+   "aliases": [
+    "CXM",
+    "CXM30",
+    "CU"
+   ]
+  },
+  "FOX": {
+   "name": "Cefoxitin",
+   "cls": "Cephamycin",
+   "aliases": [
+    "FOX",
+    "CX",
+    "FX"
+   ]
+  },
+  "CPD": {
+   "name": "Cefpodoxime",
+   "cls": "Cephalosporin, 3rd gen",
+   "aliases": [
+    "CPD",
+    "CEP10",
+    "PX"
+   ]
+  },
+  "CFM": {
+   "name": "Cefixime",
+   "cls": "Cephalosporin, 3rd gen",
+   "aliases": [
+    "CFM",
+    "CFX5"
+   ]
+  },
+  "CTX": {
+   "name": "Cefotaxime",
+   "cls": "Cephalosporin, 3rd gen",
+   "aliases": [
+    "CTX",
+    "CE"
+   ]
+  },
+  "CRO": {
+   "name": "Ceftriaxone",
+   "cls": "Cephalosporin, 3rd gen",
+   "aliases": [
+    "CRO",
+    "CTR",
+    "AXO",
+    "CI"
+   ]
+  },
+  "CAZ": {
+   "name": "Ceftazidime",
+   "cls": "Cephalosporin, 3rd gen",
+   "aliases": [
+    "CAZ",
+    "CA",
+    "TZ"
+   ]
+  },
+  "CZA": {
+   "name": "Ceftazidime-avibactam",
+   "cls": "Cephalosporin + inhibitor",
+   "aliases": [
+    "CZA",
+    "CAZ-AVI",
+    "CZA14"
+   ]
+  },
+  "FEP": {
+   "name": "Cefepime",
+   "cls": "Cephalosporin, 4th gen",
+   "aliases": [
+    "FEP",
+    "CPM",
+    "PM"
+   ]
+  },
+  "CPT": {
+   "name": "Ceftaroline",
+   "cls": "Cephalosporin, 5th gen",
+   "aliases": [
+    "CPT"
+   ]
+  },
+  "BPR": {
+   "name": "Ceftobiprole",
+   "cls": "Cephalosporin, 5th gen",
+   "aliases": [
+    "BPR"
+   ]
+  },
+  "C/T": {
+   "name": "Ceftolozane-tazobactam",
+   "cls": "Cephalosporin + inhibitor",
+   "aliases": [
+    "C/T",
+    "CZT",
+    "CTT"
+   ]
+  },
+  "FDC": {
+   "name": "Cefiderocol",
+   "cls": "Siderophore cephalosporin",
+   "aliases": [
+    "FDC",
+    "CFDC"
+   ]
+  },
+  "ATM": {
+   "name": "Aztreonam",
+   "cls": "Monobactam",
+   "aliases": [
+    "ATM",
+    "AT",
+    "AZT",
+    "AO"
+   ]
+  },
+  "IPM": {
+   "name": "Imipenem",
+   "cls": "Carbapenem",
+   "aliases": [
+    "IPM",
+    "IMP",
+    "IMI"
+   ]
+  },
+  "MEM": {
+   "name": "Meropenem",
+   "cls": "Carbapenem",
+   "aliases": [
+    "MEM",
+    "MRP",
+    "MP"
+   ]
+  },
+  "ETP": {
+   "name": "Ertapenem",
+   "cls": "Carbapenem",
+   "aliases": [
+    "ETP",
+    "ERT"
+   ]
+  },
+  "DOR": {
+   "name": "Doripenem",
+   "cls": "Carbapenem",
+   "aliases": [
+    "DOR"
+   ]
+  },
+  "MEV": {
+   "name": "Meropenem-vaborbactam",
+   "cls": "Carbapenem + inhibitor",
+   "aliases": [
+    "MEV"
+   ]
+  },
+  "CIP": {
+   "name": "Ciprofloxacin",
+   "cls": "Fluoroquinolone",
+   "aliases": [
+    "CIP",
+    "CF5"
+   ]
+  },
+  "LEV": {
+   "name": "Levofloxacin",
+   "cls": "Fluoroquinolone",
+   "aliases": [
+    "LEV",
+    "LE",
+    "LVX"
+   ]
+  },
+  "MXF": {
+   "name": "Moxifloxacin",
+   "cls": "Fluoroquinolone",
+   "aliases": [
+    "MXF",
+    "MO"
+   ]
+  },
+  "NOR": {
+   "name": "Norfloxacin",
+   "cls": "Fluoroquinolone",
+   "aliases": [
+    "NOR",
+    "NX"
+   ]
+  },
+  "OFX": {
+   "name": "Ofloxacin",
+   "cls": "Fluoroquinolone",
+   "aliases": [
+    "OFX",
+    "OF"
+   ]
+  },
+  "PEF": {
+   "name": "Pefloxacin",
+   "cls": "Fluoroquinolone (screen)",
+   "aliases": [
+    "PEF"
+   ]
+  },
+  "NAL": {
+   "name": "Nalidixic acid",
+   "cls": "Quinolone",
+   "aliases": [
+    "NA",
+    "NAL"
+   ]
+  },
+  "AK": {
+   "name": "Amikacin",
+   "cls": "Aminoglycoside",
+   "aliases": [
+    "AK",
+    "AN",
+    "AMK",
+    "AMI"
+   ]
+  },
+  "CN": {
+   "name": "Gentamicin",
+   "cls": "Aminoglycoside",
+   "aliases": [
+    "CN",
+    "GM",
+    "GEN",
+    "G",
+    "HLG"
+   ]
+  },
+  "TOB": {
+   "name": "Tobramycin",
+   "cls": "Aminoglycoside",
+   "aliases": [
+    "TOB",
+    "NN",
+    "TN",
+    "TM"
+   ]
+  },
+  "K": {
+   "name": "Kanamycin",
+   "cls": "Aminoglycoside",
+   "aliases": [
+    "K",
+    "KAN"
+   ]
+  },
+  "STR": {
+   "name": "Streptomycin",
+   "cls": "Aminoglycoside",
+   "aliases": [
+    "STR",
+    "HLS",
+    "SM",
+    "S"
+   ]
+  },
+  "SXT": {
+   "name": "Trimethoprim-sulfamethoxazole",
+   "cls": "Folate pathway",
+   "aliases": [
+    "SXT",
+    "COT",
+    "TS",
+    "BA",
+    "TMP-SMX"
+   ]
+  },
+  "TMP": {
+   "name": "Trimethoprim",
+   "cls": "Folate pathway",
+   "aliases": [
+    "W",
+    "TMP",
+    "TR"
+   ]
+  },
+  "SSS": {
+   "name": "Sulfonamides",
+   "cls": "Folate pathway",
+   "aliases": [
+    "S3",
+    "SSS",
+    "SD",
+    "SUL"
+   ]
+  },
+  "F": {
+   "name": "Nitrofurantoin",
+   "cls": "Nitrofuran",
+   "aliases": [
+    "F",
+    "NIT",
+    "FM",
+    "F100",
+    "FT"
+   ]
+  },
+  "FOS": {
+   "name": "Fosfomycin",
+   "cls": "Phosphonic acid",
+   "aliases": [
+    "FOS",
+    "FF",
+    "FO",
+    "FOT"
+   ]
+  },
+  "C": {
+   "name": "Chloramphenicol",
+   "cls": "Amphenicol",
+   "aliases": [
+    "C",
+    "CHL"
+   ]
+  },
+  "TE": {
+   "name": "Tetracycline",
+   "cls": "Tetracycline",
+   "aliases": [
+    "TE",
+    "TET"
+   ]
+  },
+  "MIN": {
+   "name": "Minocycline",
+   "cls": "Tetracycline",
+   "aliases": [
+    "MH",
+    "MIN",
+    "MI",
+    "MNO"
+   ]
+  },
+  "TGC": {
+   "name": "Tigecycline",
+   "cls": "Glycylcycline",
+   "aliases": [
+    "TGC",
+    "TGC15"
+   ]
+  },
+  "E": {
+   "name": "Erythromycin",
+   "cls": "Macrolide",
+   "aliases": [
+    "E",
+    "ERY"
+   ]
+  },
+  "AZM": {
+   "name": "Azithromycin",
+   "cls": "Macrolide",
+   "aliases": [
+    "AZM",
+    "AZ"
+   ]
+  },
+  "DA": {
+   "name": "Clindamycin",
+   "cls": "Lincosamide",
+   "aliases": [
+    "DA",
+    "CD",
+    "CC",
+    "CM",
+    "CLI"
+   ]
+  },
+  "LZD": {
+   "name": "Linezolid",
+   "cls": "Oxazolidinone",
+   "aliases": [
+    "LZD",
+    "LZ",
+    "LNZ"
+   ]
+  },
+  "VA": {
+   "name": "Vancomycin",
+   "cls": "Glycopeptide",
+   "aliases": [
+    "VA",
+    "VAN"
+   ]
+  },
+  "TEC": {
+   "name": "Teicoplanin",
+   "cls": "Glycopeptide",
+   "aliases": [
+    "TEC",
+    "TEI"
+   ]
+  },
+  "FA": {
+   "name": "Fusidic acid",
+   "cls": "Fusidane",
+   "aliases": [
+    "FD",
+    "FA",
+    "FC",
+    "FUS"
+   ]
+  },
+  "RD": {
+   "name": "Rifampicin",
+   "cls": "Rifamycin",
+   "aliases": [
+    "RD",
+    "RIF",
+    "RA",
+    "RP"
+   ]
+  },
+  "CS": {
+   "name": "Colistin",
+   "cls": "Polymyxin",
+   "aliases": [
+    "CT",
+    "CS",
+    "COL"
+   ]
+  },
+  "PB": {
+   "name": "Polymyxin B",
+   "cls": "Polymyxin",
+   "aliases": [
+    "PB"
+   ]
+  }
+ },
+ "aliases": {
+  "AMP": [
+   "AMP"
+  ],
+  "AM": [
+   "AMP"
+  ],
+  "AM10": [
+   "AMP"
+  ],
+  "A": [
+   "AMP"
+  ],
+  "SAM": [
+   "SAM"
+  ],
+  "A/S": [
+   "SAM"
+  ],
+  "AS": [
+   "SAM"
+  ],
+  "SAS": [
+   "SAM"
+  ],
+  "AMC": [
+   "AMC"
+  ],
+  "AUG": [
+   "AMC"
+  ],
+  "AMC30": [
+   "AMC"
+  ],
+  "AC": [
+   "AMC"
+  ],
+  "PIP": [
+   "PIP"
+  ],
+  "PRL": [
+   "PIP"
+  ],
+  "PI": [
+   "PIP"
+  ],
+  "PC": [
+   "PIP"
+  ],
+  "TZP": [
+   "TZP"
+  ],
+  "TPZ": [
+   "TZP"
+  ],
+  "PIT": [
+   "TZP"
+  ],
+  "PTZ": [
+   "TZP"
+  ],
+  "PT": [
+   "TZP"
+  ],
+  "TCC": [
+   "TCC"
+  ],
+  "TIM": [
+   "TCC"
+  ],
+  "TTC": [
+   "TCC"
+  ],
+  "TEM": [
+   "TEM"
+  ],
+  "TMO": [
+   "TEM"
+  ],
+  "MEC": [
+   "MEC"
+  ],
+  "MEL": [
+   "MEC"
+  ],
+  "P": [
+   "P"
+  ],
+  "PEN": [
+   "P"
+  ],
+  "PG": [
+   "P"
+  ],
+  "OX": [
+   "OX"
+  ],
+  "OXA": [
+   "OX"
+  ],
+  "CB": [
+   "CB"
+  ],
+  "CAR": [
+   "CB"
+  ],
+  "KF": [
+   "KF"
+  ],
+  "CF": [
+   "KF"
+  ],
+  "CEP": [
+   "KF"
+  ],
+  "CR": [
+   "KF"
+  ],
+  "LEX": [
+   "LEX"
+  ],
+  "CN30": [
+   "LEX"
+  ],
+  "CFX": [
+   "LEX"
+  ],
+  "CZO": [
+   "CZO"
+  ],
+  "KZ": [
+   "CZO"
+  ],
+  "CZ": [
+   "CZO"
+  ],
+  "CFZ": [
+   "CZO"
+  ],
+  "CXM": [
+   "CXM"
+  ],
+  "CXM30": [
+   "CXM"
+  ],
+  "CU": [
+   "CXM"
+  ],
+  "FOX": [
+   "FOX"
+  ],
+  "CX": [
+   "FOX"
+  ],
+  "FX": [
+   "FOX"
+  ],
+  "CPD": [
+   "CPD"
+  ],
+  "CEP10": [
+   "CPD"
+  ],
+  "PX": [
+   "CPD"
+  ],
+  "CFM": [
+   "CFM"
+  ],
+  "CFX5": [
+   "CFM"
+  ],
+  "CTX": [
+   "CTX"
+  ],
+  "CE": [
+   "CTX"
+  ],
+  "CRO": [
+   "CRO"
+  ],
+  "CTR": [
+   "CRO"
+  ],
+  "AXO": [
+   "CRO"
+  ],
+  "CI": [
+   "CRO"
+  ],
+  "CAZ": [
+   "CAZ"
+  ],
+  "CA": [
+   "CAZ"
+  ],
+  "TZ": [
+   "CAZ"
+  ],
+  "CZA": [
+   "CZA"
+  ],
+  "CAZ-AVI": [
+   "CZA"
+  ],
+  "CZA14": [
+   "CZA"
+  ],
+  "FEP": [
+   "FEP"
+  ],
+  "CPM": [
+   "FEP"
+  ],
+  "PM": [
+   "FEP"
+  ],
+  "CPT": [
+   "CPT"
+  ],
+  "BPR": [
+   "BPR"
+  ],
+  "C/T": [
+   "C/T"
+  ],
+  "CZT": [
+   "C/T"
+  ],
+  "CTT": [
+   "C/T"
+  ],
+  "FDC": [
+   "FDC"
+  ],
+  "CFDC": [
+   "FDC"
+  ],
+  "ATM": [
+   "ATM"
+  ],
+  "AT": [
+   "ATM"
+  ],
+  "AZT": [
+   "ATM"
+  ],
+  "AO": [
+   "ATM"
+  ],
+  "IPM": [
+   "IPM"
+  ],
+  "IMP": [
+   "IPM"
+  ],
+  "IMI": [
+   "IPM"
+  ],
+  "MEM": [
+   "MEM"
+  ],
+  "MRP": [
+   "MEM"
+  ],
+  "MP": [
+   "MEM"
+  ],
+  "ETP": [
+   "ETP"
+  ],
+  "ERT": [
+   "ETP"
+  ],
+  "DOR": [
+   "DOR"
+  ],
+  "MEV": [
+   "MEV"
+  ],
+  "CIP": [
+   "CIP"
+  ],
+  "CF5": [
+   "CIP"
+  ],
+  "LEV": [
+   "LEV"
+  ],
+  "LE": [
+   "LEV"
+  ],
+  "LVX": [
+   "LEV"
+  ],
+  "MXF": [
+   "MXF"
+  ],
+  "MO": [
+   "MXF"
+  ],
+  "NOR": [
+   "NOR"
+  ],
+  "NX": [
+   "NOR"
+  ],
+  "OFX": [
+   "OFX"
+  ],
+  "OF": [
+   "OFX"
+  ],
+  "PEF": [
+   "PEF"
+  ],
+  "NAL": [
+   "NAL"
+  ],
+  "NA": [
+   "NAL"
+  ],
+  "AK": [
+   "AK"
+  ],
+  "AN": [
+   "AK"
+  ],
+  "AMK": [
+   "AK"
+  ],
+  "AMI": [
+   "AK"
+  ],
+  "CN": [
+   "CN"
+  ],
+  "GM": [
+   "CN"
+  ],
+  "GEN": [
+   "CN"
+  ],
+  "G": [
+   "CN"
+  ],
+  "HLG": [
+   "CN"
+  ],
+  "TOB": [
+   "TOB"
+  ],
+  "NN": [
+   "TOB"
+  ],
+  "TN": [
+   "TOB"
+  ],
+  "TM": [
+   "TOB"
+  ],
+  "K": [
+   "K"
+  ],
+  "KAN": [
+   "K"
+  ],
+  "STR": [
+   "STR"
+  ],
+  "HLS": [
+   "STR"
+  ],
+  "SM": [
+   "STR"
+  ],
+  "S": [
+   "STR"
+  ],
+  "SXT": [
+   "SXT"
+  ],
+  "COT": [
+   "SXT"
+  ],
+  "TS": [
+   "SXT"
+  ],
+  "BA": [
+   "SXT"
+  ],
+  "TMP-SMX": [
+   "SXT"
+  ],
+  "TMP": [
+   "TMP"
+  ],
+  "W": [
+   "TMP"
+  ],
+  "TR": [
+   "TMP"
+  ],
+  "SSS": [
+   "SSS"
+  ],
+  "S3": [
+   "SSS"
+  ],
+  "SD": [
+   "SSS"
+  ],
+  "SUL": [
+   "SSS"
+  ],
+  "F": [
+   "F"
+  ],
+  "NIT": [
+   "F"
+  ],
+  "FM": [
+   "F"
+  ],
+  "F100": [
+   "F"
+  ],
+  "FT": [
+   "F"
+  ],
+  "FOS": [
+   "FOS"
+  ],
+  "FF": [
+   "FOS"
+  ],
+  "FO": [
+   "FOS"
+  ],
+  "FOT": [
+   "FOS"
+  ],
+  "C": [
+   "C"
+  ],
+  "CHL": [
+   "C"
+  ],
+  "TE": [
+   "TE"
+  ],
+  "TET": [
+   "TE"
+  ],
+  "MIN": [
+   "MIN"
+  ],
+  "MH": [
+   "MIN"
+  ],
+  "MI": [
+   "MIN"
+  ],
+  "MNO": [
+   "MIN"
+  ],
+  "TGC": [
+   "TGC"
+  ],
+  "TGC15": [
+   "TGC"
+  ],
+  "E": [
+   "E"
+  ],
+  "ERY": [
+   "E"
+  ],
+  "AZM": [
+   "AZM"
+  ],
+  "AZ": [
+   "AZM"
+  ],
+  "DA": [
+   "DA"
+  ],
+  "CD": [
+   "DA"
+  ],
+  "CC": [
+   "DA"
+  ],
+  "CM": [
+   "DA"
+  ],
+  "CLI": [
+   "DA"
+  ],
+  "LZD": [
+   "LZD"
+  ],
+  "LZ": [
+   "LZD"
+  ],
+  "LNZ": [
+   "LZD"
+  ],
+  "VA": [
+   "VA"
+  ],
+  "VAN": [
+   "VA"
+  ],
+  "TEC": [
+   "TEC"
+  ],
+  "TEI": [
+   "TEC"
+  ],
+  "FA": [
+   "FA"
+  ],
+  "FD": [
+   "FA"
+  ],
+  "FC": [
+   "FA"
+  ],
+  "FUS": [
+   "FA"
+  ],
+  "RD": [
+   "RD"
+  ],
+  "RIF": [
+   "RD"
+  ],
+  "RA": [
+   "RD"
+  ],
+  "RP": [
+   "RD"
+  ],
+  "CS": [
+   "CS"
+  ],
+  "CT": [
+   "CS"
+  ],
+  "COL": [
+   "CS"
+  ],
+  "PB": [
+   "PB"
+  ]
+ },
+ "organisms": [
+  {
+   "name": "Escherichia coli",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Klebsiella pneumoniae",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Klebsiella oxytoca",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Klebsiella aerogenes",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Enterobacter cloacae complex",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Citrobacter freundii",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Citrobacter koseri",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Serratia marcescens",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Proteus mirabilis",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Proteus vulgaris",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Morganella morganii",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Providencia spp.",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Salmonella spp.",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Shigella spp.",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Hafnia alvei",
+   "group": "Enterobacterales",
+   "sub": ""
+  },
+  {
+   "name": "Pseudomonas aeruginosa",
+   "group": "Pseudomonas",
+   "sub": ""
+  },
+  {
+   "name": "Acinetobacter baumannii",
+   "group": "Acinetobacter",
+   "sub": ""
+  },
+  {
+   "name": "Staphylococcus aureus",
+   "group": "Staphylococcus",
+   "sub": "aureus"
+  },
+  {
+   "name": "Staphylococcus epidermidis",
+   "group": "Staphylococcus",
+   "sub": "epi"
+  },
+  {
+   "name": "Staphylococcus lugdunensis",
+   "group": "Staphylococcus",
+   "sub": "epi"
+  },
+  {
+   "name": "Staphylococcus saprophyticus",
+   "group": "Staphylococcus",
+   "sub": "cons"
+  },
+  {
+   "name": "Coagulase-negative staphylococci",
+   "group": "Staphylococcus",
+   "sub": "cons"
+  },
+  {
+   "name": "Enterococcus faecalis",
+   "group": "Enterococcus",
+   "sub": ""
+  },
+  {
+   "name": "Enterococcus faecium",
+   "group": "Enterococcus",
+   "sub": ""
+  },
+  {
+   "name": "Streptococcus pneumoniae",
+   "group": "Streptococcus",
+   "sub": ""
+  },
+  {
+   "name": "Streptococcus pyogenes",
+   "group": "Streptococcus",
+   "sub": ""
+  },
+  {
+   "name": "Haemophilus influenzae",
+   "group": "Haemophilus",
+   "sub": ""
+  },
+  {
+   "name": "Bacillus subtilis",
+   "group": "Other",
+   "sub": ""
+  },
+  {
+   "name": "Bacillus cereus",
+   "group": "Other",
+   "sub": ""
+  },
+  {
+   "name": "Micrococcus luteus",
+   "group": "Other",
+   "sub": ""
+  }
+ ],
+ "standards": {
+  "eucast16": {
+   "label": "EUCAST 2026",
+   "source": "EUCAST v16.1 (valid from 2026-06-24). Values were read from the official PDF; check them against your lab manual before clinical use.",
+   "groups": {
+    "Enterobacterales": {
+     "AMP": {
+      "S": 14,
+      "R": 14,
+      "disk": "10",
+      "note": ""
+     },
+     "SAM": {
+      "S": 14,
+      "R": 14,
+      "disk": "10-10",
+      "note": ""
+     },
+     "AMC": {
+      "S": 19,
+      "R": 19,
+      "disk": "20-10",
+      "note": "iv; uncomplicated UTI (oral): 16/16"
+     },
+     "PIP": {
+      "S": 20,
+      "R": 20,
+      "disk": "30",
+      "note": ""
+     },
+     "TZP": {
+      "S": 20,
+      "R": 20,
+      "disk": "30-6",
+      "note": ""
+     },
+     "TCC": {
+      "S": 23,
+      "R": 20,
+      "disk": "75-10",
+      "note": ""
+     },
+     "TEM": {
+      "S": 50,
+      "R": 17,
+      "disk": "30",
+      "note": "urinary tract infections; E. coli, Klebsiella, P. mirabilis"
+     },
+     "MEC": {
+      "S": 15,
+      "R": 15,
+      "disk": "10",
+      "note": "uncomplicated UTI"
+     },
+     "LEX": {
+      "S": 14,
+      "R": 14,
+      "disk": "30",
+      "note": "uncomplicated UTI"
+     },
+     "CZO": {
+      "S": 50,
+      "R": 20,
+      "disk": "30",
+      "note": "urinary tract; E. coli and Klebsiella"
+     },
+     "CXM": {
+      "S": 50,
+      "R": 19,
+      "disk": "30",
+      "note": "iv; E. coli, Klebsiella, P. mirabilis"
+     },
+     "FOX": {
+      "S": 19,
+      "R": 19,
+      "disk": "30",
+      "note": "screen for AmpC / carbapenemase"
+     },
+     "CPD": {
+      "S": 21,
+      "R": 21,
+      "disk": "10",
+      "note": "uncomplicated UTI; also an ESBL screen"
+     },
+     "CFM": {
+      "S": 17,
+      "R": 17,
+      "disk": "5",
+      "note": "uncomplicated UTI"
+     },
+     "CTX": {
+      "S": 20,
+      "R": 17,
+      "disk": "5",
+      "note": "not meningitis"
+     },
+     "CRO": {
+      "S": 27,
+      "R": 24,
+      "disk": "30",
+      "note": "not meningitis"
+     },
+     "CAZ": {
+      "S": 22,
+      "R": 19,
+      "disk": "10",
+      "note": ""
+     },
+     "CZA": {
+      "S": 13,
+      "R": 13,
+      "disk": "10-4",
+      "note": ""
+     },
+     "FEP": {
+      "S": 27,
+      "R": 24,
+      "disk": "30",
+      "note": ""
+     },
+     "CPT": {
+      "S": 23,
+      "R": 23,
+      "disk": "5",
+      "note": ""
+     },
+     "BPR": {
+      "S": 23,
+      "R": 23,
+      "disk": "5",
+      "note": ""
+     },
+     "C/T": {
+      "S": 22,
+      "R": 22,
+      "disk": "30-10",
+      "note": ""
+     },
+     "FDC": {
+      "S": 23,
+      "R": 23,
+      "disk": "30",
+      "note": ""
+     },
+     "ATM": {
+      "S": 26,
+      "R": 21,
+      "disk": "30",
+      "note": ""
+     },
+     "DOR": {
+      "S": 24,
+      "R": 21,
+      "disk": "10",
+      "note": ""
+     },
+     "ETP": {
+      "S": 23,
+      "R": 23,
+      "disk": "10",
+      "note": ""
+     },
+     "IPM": {
+      "S": 22,
+      "R": 19,
+      "disk": "10",
+      "note": "not Morganellaceae"
+     },
+     "MEM": {
+      "S": 22,
+      "R": 16,
+      "disk": "10",
+      "note": "not meningitis"
+     },
+     "MEV": {
+      "S": 20,
+      "R": 20,
+      "disk": "20-10",
+      "note": ""
+     },
+     "CIP": {
+      "S": 25,
+      "R": 22,
+      "disk": "5",
+      "note": "not meningitis, not Salmonella"
+     },
+     "PEF": {
+      "S": 24,
+      "R": 24,
+      "disk": "5",
+      "note": "screen for fluoroquinolone resistance"
+     },
+     "LEV": {
+      "S": 23,
+      "R": 19,
+      "disk": "5",
+      "note": ""
+     },
+     "MXF": {
+      "S": 22,
+      "R": 22,
+      "disk": "5",
+      "note": ""
+     },
+     "NOR": {
+      "S": 24,
+      "R": 24,
+      "disk": "10",
+      "note": "uncomplicated UTI"
+     },
+     "OFX": {
+      "S": 24,
+      "R": 22,
+      "disk": "5",
+      "note": ""
+     },
+     "AK": {
+      "S": 18,
+      "R": 18,
+      "disk": "30",
+      "note": ""
+     },
+     "CN": {
+      "S": 17,
+      "R": 17,
+      "disk": "10",
+      "note": ""
+     },
+     "TOB": {
+      "S": 16,
+      "R": 16,
+      "disk": "10",
+      "note": ""
+     },
+     "SXT": {
+      "S": 15,
+      "R": 15,
+      "disk": "1.25-23.75",
+      "note": "not Serratia"
+     },
+     "TMP": {
+      "S": 15,
+      "R": 15,
+      "disk": "5",
+      "note": "uncomplicated UTI"
+     },
+     "F": {
+      "S": 11,
+      "R": 11,
+      "disk": "100",
+      "note": "uncomplicated UTI, E. coli only"
+     },
+     "FOS": {
+      "S": 24,
+      "R": 24,
+      "disk": "200",
+      "note": "E. coli; ignore isolated colonies"
+     },
+     "TGC": {
+      "S": 18,
+      "R": 18,
+      "disk": "15",
+      "note": "E. coli"
+     }
+    },
+    "Pseudomonas": {
+     "PIP": {
+      "S": 50,
+      "R": 18,
+      "disk": "30",
+      "note": ""
+     },
+     "TZP": {
+      "S": 50,
+      "R": 18,
+      "disk": "30-6",
+      "note": ""
+     },
+     "TCC": {
+      "S": 50,
+      "R": 18,
+      "disk": "75-10",
+      "note": ""
+     },
+     "FEP": {
+      "S": 50,
+      "R": 21,
+      "disk": "30",
+      "note": ""
+     },
+     "CAZ": {
+      "S": 50,
+      "R": 17,
+      "disk": "10",
+      "note": ""
+     },
+     "CZA": {
+      "S": 17,
+      "R": 17,
+      "disk": "10-4",
+      "note": "P. aeruginosa"
+     },
+     "C/T": {
+      "S": 23,
+      "R": 23,
+      "disk": "30-10",
+      "note": "P. aeruginosa"
+     },
+     "FDC": {
+      "S": 22,
+      "R": 22,
+      "disk": "30",
+      "note": "P. aeruginosa"
+     },
+     "DOR": {
+      "S": 50,
+      "R": 22,
+      "disk": "10",
+      "note": ""
+     },
+     "IPM": {
+      "S": 50,
+      "R": 20,
+      "disk": "10",
+      "note": ""
+     },
+     "MEM": {
+      "S": 20,
+      "R": 14,
+      "disk": "10",
+      "note": "P. aeruginosa, not meningitis"
+     },
+     "ATM": {
+      "S": 50,
+      "R": 18,
+      "disk": "30",
+      "note": ""
+     },
+     "CIP": {
+      "S": 50,
+      "R": 26,
+      "disk": "5",
+      "note": ""
+     },
+     "LEV": {
+      "S": 50,
+      "R": 18,
+      "disk": "5",
+      "note": ""
+     },
+     "AK": {
+      "S": 15,
+      "R": 15,
+      "disk": "30",
+      "note": ""
+     },
+     "TOB": {
+      "S": 18,
+      "R": 18,
+      "disk": "10",
+      "note": ""
+     }
+    },
+    "Acinetobacter": {
+     "IPM": {
+      "S": 24,
+      "R": 21,
+      "disk": "10",
+      "note": ""
+     },
+     "MEM": {
+      "S": 21,
+      "R": 15,
+      "disk": "10",
+      "note": "not meningitis"
+     },
+     "CIP": {
+      "S": 50,
+      "R": 21,
+      "disk": "5",
+      "note": ""
+     },
+     "LEV": {
+      "S": 23,
+      "R": 20,
+      "disk": "5",
+      "note": ""
+     },
+     "AK": {
+      "S": 19,
+      "R": 19,
+      "disk": "30",
+      "note": ""
+     },
+     "CN": {
+      "S": 17,
+      "R": 17,
+      "disk": "10",
+      "note": ""
+     },
+     "TOB": {
+      "S": 17,
+      "R": 17,
+      "disk": "10",
+      "note": ""
+     },
+     "SXT": {
+      "S": 16,
+      "R": 16,
+      "disk": "1.25-23.75",
+      "note": ""
+     }
+    },
+    "Staphylococcus": {
+     "FOX": {
+      "S": 22,
+      "R": 22,
+      "disk": "30",
+      "note": "MRSA screen (S. aureus, most CoNS); S. epidermidis / S. lugdunensis: 27/27"
+     },
+     "CPT": {
+      "S": 20,
+      "R": 17,
+      "disk": "1",
+      "note": "S. aureus, not pneumonia"
+     },
+     "BPR": {
+      "S": 17,
+      "R": 17,
+      "disk": "2",
+      "note": "S. aureus"
+     },
+     "CIP": {
+      "S": 50,
+      "R": 17,
+      "disk": "5",
+      "note": "S. aureus; CoNS: 50/22"
+     },
+     "LEV": {
+      "S": 50,
+      "R": 22,
+      "disk": "5",
+      "note": "S. aureus; CoNS: 50/24"
+     },
+     "MXF": {
+      "S": 25,
+      "R": 25,
+      "disk": "5",
+      "note": "S. aureus; CoNS: 28/28"
+     },
+     "NOR": {
+      "S": 17,
+      "R": 17,
+      "disk": "10",
+      "note": "screen"
+     },
+     "CN": {
+      "S": 18,
+      "R": 18,
+      "disk": "10",
+      "note": "S. aureus; CoNS: 22/22"
+     },
+     "AK": {
+      "S": 15,
+      "R": 15,
+      "disk": "30",
+      "note": ""
+     },
+     "TOB": {
+      "S": 18,
+      "R": 18,
+      "disk": "10",
+      "note": "S. aureus; CoNS: 20/20"
+     },
+     "E": {
+      "S": 21,
+      "R": 21,
+      "disk": "15",
+      "note": ""
+     },
+     "DA": {
+      "S": 22,
+      "R": 22,
+      "disk": "2",
+      "note": "check the D-test for inducible resistance"
+     },
+     "TE": {
+      "S": 22,
+      "R": 22,
+      "disk": "30",
+      "note": ""
+     },
+     "MIN": {
+      "S": 23,
+      "R": 23,
+      "disk": "30",
+      "note": ""
+     },
+     "TGC": {
+      "S": 19,
+      "R": 19,
+      "disk": "15",
+      "note": ""
+     },
+     "LZD": {
+      "S": 21,
+      "R": 21,
+      "disk": "10",
+      "note": ""
+     },
+     "FA": {
+      "S": 24,
+      "R": 24,
+      "disk": "10",
+      "note": ""
+     },
+     "RD": {
+      "S": 26,
+      "R": 26,
+      "disk": "5",
+      "note": "S. aureus; CoNS: 30/30"
+     },
+     "TMP": {
+      "S": 19,
+      "R": 19,
+      "disk": "5",
+      "note": "uncomplicated UTI"
+     },
+     "SXT": {
+      "S": 24,
+      "R": 24,
+      "disk": "1.25-23.75",
+      "note": ""
+     },
+     "F": {
+      "S": 13,
+      "R": 13,
+      "disk": "100",
+      "note": "S. saprophyticus, uncomplicated UTI"
+     }
+    },
+    "Enterococcus": {
+     "AMP": {
+      "S": 10,
+      "R": 10,
+      "disk": "2",
+      "note": ""
+     },
+     "CIP": {
+      "S": 15,
+      "R": 15,
+      "disk": "5",
+      "note": "uncomplicated UTI"
+     },
+     "LEV": {
+      "S": 15,
+      "R": 15,
+      "disk": "5",
+      "note": "uncomplicated UTI"
+     },
+     "VA": {
+      "S": 12,
+      "R": 12,
+      "disk": "5",
+      "note": "E. faecalis / E. faecium"
+     },
+     "TEC": {
+      "S": 16,
+      "R": 16,
+      "disk": "30",
+      "note": ""
+     },
+     "TGC": {
+      "S": 20,
+      "R": 20,
+      "disk": "15",
+      "note": ""
+     },
+     "LZD": {
+      "S": 20,
+      "R": 20,
+      "disk": "10",
+      "note": ""
+     },
+     "F": {
+      "S": 15,
+      "R": 15,
+      "disk": "100",
+      "note": "E. faecalis, uncomplicated UTI"
+     },
+     "CN": {
+      "S": 8,
+      "R": 8,
+      "disk": "30",
+      "note": "high-level gentamicin screen: <8 mm = high-level resistance"
+     },
+     "STR": {
+      "S": 14,
+      "R": 14,
+      "disk": "300",
+      "note": "high-level streptomycin screen"
+     }
+    }
+   },
+   "overrides": {
+    "cons": {
+     "CIP": {
+      "S": 50,
+      "R": 22,
+      "disk": "5",
+      "note": ""
+     },
+     "LEV": {
+      "S": 50,
+      "R": 24,
+      "disk": "5",
+      "note": ""
+     },
+     "MXF": {
+      "S": 28,
+      "R": 28,
+      "disk": "5",
+      "note": ""
+     },
+     "CN": {
+      "S": 22,
+      "R": 22,
+      "disk": "10",
+      "note": ""
+     },
+     "TOB": {
+      "S": 20,
+      "R": 20,
+      "disk": "10",
+      "note": ""
+     },
+     "RD": {
+      "S": 30,
+      "R": 30,
+      "disk": "5",
+      "note": ""
+     }
+    },
+    "epi": {
+     "FOX": {
+      "S": 27,
+      "R": 27,
+      "disk": "30",
+      "note": "S. epidermidis / S. lugdunensis"
+     }
+    }
+   }
+  },
+  "course2022": {
+   "label": "Course data (2022)",
+   "source": "Breakpoints printed in the dataset tables used for training (EUCAST 2022, Enterobacterales).",
+   "groups": {
+    "Enterobacterales": {
+     "AK": {
+      "S": 25.0,
+      "R": 25.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "AMP": {
+      "S": 14.0,
+      "R": 14.0,
+      "disk": "10",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "AMC": {
+      "S": 16.0,
+      "R": 16.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "CAZ": {
+      "S": 22.0,
+      "R": 19.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "CIP": {
+      "S": 25.0,
+      "R": 22.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "CN": {
+      "S": 17.0,
+      "R": 17.0,
+      "disk": "10",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "CPD": {
+      "S": 21.0,
+      "R": 21.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "CRO": {
+      "S": 25.0,
+      "R": 22.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "ETP": {
+      "S": 25.0,
+      "R": 25.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "F": {
+      "S": 11.0,
+      "R": 11.0,
+      "disk": "100",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "FEP": {
+      "S": 27.0,
+      "R": 24.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "FOS": {
+      "S": 24.0,
+      "R": 24.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "FOX": {
+      "S": 19.0,
+      "R": 19.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "MEM": {
+      "S": 22.0,
+      "R": 16.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "PEF": {
+      "S": 24.0,
+      "R": 24.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "SXT": {
+      "S": 14.0,
+      "R": 11.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "TOB": {
+      "S": 24.0,
+      "R": 24.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     },
+     "TZP": {
+      "S": 20.0,
+      "R": 20.0,
+      "disk": "",
+      "note": "from the course dataset tables (EUCAST 2022)"
+     }
+    }
+   },
+   "overrides": {}
+  }
+ },
+ "model_codes": {
+  "AMP": "AM10",
+  "TZP": "TPZ",
+  "FOS": "FF",
+  "F": "F100"
+ }
+}
