@@ -24,6 +24,10 @@ async def _count_requests(request: Request, call_next):
         M.inc('isolate_http_requests_total', dict(status=f'{resp.status_code // 100}xx'))
         M.observe('isolate_http_request_seconds', time.time() - t)
     return resp
+if SEC.CORS_ORIGINS:                                   # front end hosted elsewhere (GitHub Pages); added after SecurityMiddleware so error replies carry CORS headers too
+    from fastapi.middleware.cors import CORSMiddleware
+    app.add_middleware(CORSMiddleware, allow_origins=SEC.CORS_ORIGINS, allow_methods=['GET', 'POST', 'DELETE', 'OPTIONS'],
+                       allow_headers=['Content-Type', 'X-Admin-Token'], allow_credentials=False, max_age=600)
 if os.environ.get('ISOLATE_ALLOWED_HOSTS'):
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[h.strip() for h in os.environ['ISOLATE_ALLOWED_HOSTS'].split(',')])

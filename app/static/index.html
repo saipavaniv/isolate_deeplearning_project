@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%234B3A8F' stroke-width='3'/%3E%3Ccircle cx='12' cy='13' r='2.5' fill='%23C9892B'/%3E%3Ccircle cx='19' cy='18' r='2' fill='%23C9892B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="static/styles.css">
 </head>
 <body>
 <header class="bar">
@@ -76,7 +76,7 @@
     <div class="stage" id="stage">
       <div class="viewport" id="viewport">
         <div class="canvas" id="canvas">
-          <img id="plateImg" alt="Plate photo" draggable="false">
+          <img id="plateImg" alt="Plate photo" draggable="false" crossorigin="anonymous">
           <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
         <div class="analysing" id="analysing" hidden><div class="scanring"></div></div>
@@ -133,6 +133,7 @@
 
 <div class="dropveil" id="dropveil" hidden><p>Release to analyse</p></div>
 <div class="toast" id="toast" role="status"></div>
-<script src="/static/app.js" type="module"></script>
+<script src="static/config.js"></script>
+<script src="static/app.js" type="module"></script>
 </body>
 </html>

@@ -13,10 +13,14 @@ function toast(msg, ms = 3200) { const t = $('#toast'); t.textContent = msg; t.c
 
 const Admin = { get() { try { return sessionStorage.getItem('isolateAdmin') || ''; } catch { return ''; } },
   set(v) { try { sessionStorage.setItem('isolateAdmin', v); } catch {} } };
+/* '' = this page is served by the Isolate server itself. On GitHub Pages, static/config.js (written by the Pages workflow)
+   points it at the hosted server, e.g. 'https://isolate.example.edu'. */
+const API = String(window.ISOLATE_API || '').replace(/\/+$/, '');
 async function api(path, opts = {}, raw = false) {
   let r;
   const headers = { ...(opts.headers || {}) }; const k = Admin.get(); if (k) headers['X-Admin-Token'] = k;
-  try { r = await fetch(path, { ...opts, headers }); } catch { throw new Error('Cannot reach the Isolate server. Check that the app window is still running.'); }
+  try { r = await fetch(API + path, { ...opts, headers }); }
+  catch { throw new Error(API ? 'Cannot reach the Isolate server. It may be restarting; try again in a minute.' : 'Cannot reach the Isolate server. Check that the app window is still running.'); }
   if (!r.ok) { let m = `${r.status}`; try { const j = await r.json(); m = j.detail || m; } catch {} throw new Error(m); }
   return raw ? r : r.json();
 }
@@ -190,7 +194,7 @@ function renderCurrent(newImage) {
     return;
   }
   const p = it.pred, sz = p.quality;
-  const src = `/api/items/${it.iid}/image`;
+  const src = `${API}/api/items/${it.iid}/image`;
   if (V.src !== src || newImage || it.fresh) setImage(src, sz.width, sz.height, it.fresh);
   const swap = it.fresh;
   if (p.kind === 'none') renderRejected(it); else if (p.kind === 'colony') renderColony(it); else renderKB(it);
@@ -722,7 +726,7 @@ async function openItem(iid) {
   try {
     const d = await api(`/api/items/${iid}`); if (!d.prediction) return toast('This photo was never analysed.');
     let i = S.queue.findIndex(q => q.iid === iid);
-    if (i < 0) { S.queue.push({ key: iid, iid, name: d.meta.filename, status: 'done', pred: d.prediction, preview: `/api/items/${iid}/thumb`, verified: !!d.verified, kb: { ids: {}, species: d.verified?.species || '', overrides: {} }, o: opts(), events: [] }); i = S.queue.length - 1;
+    if (i < 0) { S.queue.push({ key: iid, iid, name: d.meta.filename, status: 'done', pred: d.prediction, preview: `${API}/api/items/${iid}/thumb`, verified: !!d.verified, kb: { ids: {}, species: d.verified?.species || '', overrides: {} }, o: opts(), events: [] }); i = S.queue.length - 1;
       if (d.verified?.disks) d.verified.disks.forEach(x => x.antibiotic && (S.queue[i].kb.ids[x.id] = x.antibiotic)); }
     $('#library').close(); showWork(); select(i); if (S.queue[i].pred.kind === 'kb' && Object.keys(S.queue[i].kb.ids).length) scheduleReason(S.queue[i], 0);
   } catch (e) { toast(e.message); }
@@ -758,7 +762,7 @@ function renderData() {
         <p class="sub">Colony model last updated ${when(pool.last_training?.colony)}, zone model ${when(pool.last_training?.zones)}.
         ${S.meta?.training_available === false
           ? `This server does not hold the original training set, so fine-tuning runs on the training computer:
-             <code>python ml/pull_collected.py ${esc(location.origin)} &lt;admin key&gt;</code>, then <code>python ml/finetune_collected.py colony</code>, then push.
+             <code>python ml/pull_collected.py ${esc(API || location.origin)} &lt;admin key&gt;</code>, then <code>python ml/finetune_collected.py colony</code>, then push.
              Running models: ${Object.entries(S.meta.model_versions || {}).map(([k, v]) => v?.version ? `${k} v${v.version}` : '').filter(Boolean).join(', ')}.`
           : 'Training runs on this computer in the background (about an hour for colonies) and keeps a backup of the old model.'}</p></div>
       <div class="btnrow">${S.meta?.training_available === false ? '' : trainBtn('colony', `Train colony model (${vk.colony || 0})`, vk.colony || 0) + trainBtn('zones', `Train zone model (${vk.kb || 0})`, vk.kb || 0)}
@@ -777,7 +781,7 @@ function dataCard(it) {
   const [label, cls] = STATUS[it.status] || STATUS.unchecked, c = it.comparison;
   const diff = c && c.model != null ? (c.difference ? `Model ${c.model}, you ${c.verified}` : 'Model was right') : c && c.adjusted != null ? `${c.adjusted} zone${c.adjusted === 1 ? '' : 's'} adjusted` : '';
   return `<article class="datacard">
-    <button class="dthumb" data-open="${esc(it.id)}" aria-label="Open ${esc(it.filename)}"><img src="/api/items/${esc(it.id)}/thumb" alt="" loading="lazy"></button>
+    <button class="dthumb" data-open="${esc(it.id)}" aria-label="Open ${esc(it.filename)}"><img src="${esc(API)}/api/items/${esc(it.id)}/thumb" alt="" loading="lazy" crossorigin="anonymous"></button>
     <div class="dmeta"><b title="${esc(it.filename)}">${esc(it.filename)}</b>
       <span>${esc(it.summary)} · ${new Date(it.created * 1000).toLocaleDateString()}</span>
       <span class="pill ${cls}">${label}</span>${diff ? `<small>${esc(diff)}</small>` : ''}</div>
@@ -886,7 +890,7 @@ function bind() {
   addEventListener('beforeunload', e => { if (S.edit || S.queue.some(q => q.status === 'running' || q.status === 'queued')) { e.preventDefault(); e.returnValue = ''; } });
 }
 async function trySample(name) {
-  try { const b = await (await fetch(`/static/samples/${name}`)).blob(); addFiles([new File([b], name, { type: 'image/jpeg' })]); }
+  try { const b = await (await fetch(`static/samples/${name}`)).blob(); addFiles([new File([b], name, { type: 'image/jpeg' })]); }
   catch { toast('The sample image is missing from app/static/samples.'); }
 }
 $$('[data-sample]').forEach(b => b.onclick = () => trySample(b.dataset.sample));

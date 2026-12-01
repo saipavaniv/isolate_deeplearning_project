@@ -83,6 +83,16 @@ In GitHub, go to repo → **Settings → Secrets and variables → Actions → N
 Delete the two `isolate_deploy` files from the laptop afterwards. From now on **every push to main is tested and deployed**.
 If a new version fails to start, the previous version is restored automatically.
 
+### 5. (Optional) Put the web page on GitHub Pages
+
+GitHub Pages only serves files, so it hosts the **page**; the analysis still runs on your server from step 3.
+The `pages` workflow publishes `app/static` on every change to it and points it at your server.
+
+1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. The server address comes from the `PUBLIC_URL` secret you already added. To use a different one, add a repository **variable** `ISOLATE_API_URL` (it takes priority).
+3. The server must allow the Pages origin: `ISOLATE_CORS_ORIGINS` in `k8s/config.yaml` (set to `https://saipavaniv.github.io`; change it if the repo moves).
+4. Run **Actions → pages → Run workflow**. The site appears at `https://<owner>.github.io/<repo>/`.
+
 ## Day-to-day
 
 | Task | How |

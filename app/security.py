@@ -28,6 +28,9 @@ MAX_PIXELS = int(float(ENV('ISOLATE_MAX_PIXELS', '60e6')))          # ~ 9000 x 6
 MAX_JSON_KB = int(ENV('ISOLATE_MAX_JSON_KB', '512'))
 ADMIN_TOKEN = ENV('ISOLATE_ADMIN_TOKEN', '')
 TRUST_PROXY = ENV('ISOLATE_TRUST_PROXY', '0') == '1'                 # set to 1 only behind your own reverse proxy
+# Exact origins (scheme + host, no path, no wildcard) of separately hosted front ends, e.g. https://you.github.io.
+# Empty (default) = same-origin only. No cookies are used, so these origins get no more access than any API client.
+CORS_ORIGINS = [o.strip().rstrip('/') for o in ENV('ISOLATE_CORS_ORIGINS', '').split(',') if o.strip() and o.strip() != '*']
 LIMITS = {                                                           # (requests, window seconds) per IP
     'upload': (int(ENV('ISOLATE_RATE_UPLOAD', '30')), 60),
     'admin': (int(ENV('ISOLATE_RATE_ADMIN', '20')), 60),
@@ -211,7 +214,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             if path.startswith('/api/'):
                 if request.method in ('POST', 'PUT', 'DELETE', 'PATCH'):
                     origin = request.headers.get('origin')            # block cross-site form / fetch posts (CSRF)
-                    if origin and origin.split('://', 1)[-1] != request.headers.get('host', ''):
+                    if origin and origin not in CORS_ORIGINS and origin.split('://', 1)[-1] != request.headers.get('host', ''):
                         audit('cross_origin_blocked', ip, origin=origin)
                         return JSONResponse({'detail': 'Cross-site request blocked.'}, 403)
                     ct = request.headers.get('content-type', '')

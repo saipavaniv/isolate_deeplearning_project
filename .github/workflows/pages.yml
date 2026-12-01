@@ -1,0 +1,75 @@
+# Publish the Isolate web page (app/static) to GitHub Pages.
+#
+# GitHub Pages serves files only, so this publishes the FRONT END. The analysis (PyTorch / YOLO) still runs on your
+# server (the k3s deployment from DEPLOY.md); the page calls it over HTTPS.
+#
+# One-time setup:
+#   1. Repo -> Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#   2. Tell the page where the server is, either:
+#        - nothing to do if you already set the PUBLIC_URL secret from DEPLOY.md, or
+#        - Settings -> Secrets and variables -> Actions -> Variables -> ISOLATE_API_URL = https://your-server  (wins over PUBLIC_URL)
+#   3. The server must allow this site's origin: ISOLATE_CORS_ORIGINS in k8s/config.yaml (already set for this repo owner).
+name: pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/static/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false           # let a running deployment finish
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        env:
+          API_VAR: ${{ vars.ISOLATE_API_URL }}
+          API_SECRET: ${{ secrets.PUBLIC_URL }}
+        run: |
+          API="${API_VAR:-$API_SECRET}"
+          API="${API%/}"
+          if [ -z "$API" ]; then
+            echo "::error title=Server address missing::Set the ISOLATE_API_URL repository variable (or the PUBLIC_URL secret from DEPLOY.md) to your server, e.g. https://129-146-1-2.sslip.io"
+            exit 1
+          fi
+          if ! printf '%s' "$API" | grep -Eq '^https://[A-Za-z0-9.-]+(:[0-9]+)?$'; then
+            echo "::error title=Bad server address::It must look like https://host (HTTPS, no path, no trailing slash)."
+            exit 1
+          fi
+          mkdir -p _site
+          cp -r app/static _site/static
+          cp app/static/index.html _site/index.html     # relative links, so it works at /<repo>/ and at the server's /
+          rm _site/static/index.html
+          printf "window.ISOLATE_API = '%s';\n" "$API" > _site/static/config.js
+          touch _site/.nojekyll
+          echo "Site contents:"; find _site -type f | sort
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

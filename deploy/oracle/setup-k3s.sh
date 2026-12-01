@@ -22,7 +22,7 @@ sudo iptables -C INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT 2>/dev/null
 while sudo iptables -C INPUT -j REJECT --reject-with icmp-host-prohibited 2>/dev/null; do sudo iptables -D INPUT -j REJECT --reject-with icmp-host-prohibited; done
 while sudo iptables -C FORWARD -j REJECT --reject-with icmp-host-prohibited 2>/dev/null; do sudo iptables -D FORWARD -j REJECT --reject-with icmp-host-prohibited; done
 sudo netfilter-persistent save >/dev/null
-echo "OS firewall open for 80/443. The Oracle VCN security list must also allow TCP 80 and 443 (see DEPLOY.md step 2)."
+echo "OS firewall open for 80/443 (the cloud provider firewall must allow them too; the Azure script does this for you)."
 
 say "3/7  Kubernetes (k3s, includes the Traefik ingress controller)"
 if ! command -v k3s >/dev/null; then curl -sfL https://get.k3s.io | sudo sh -s - --write-kubeconfig-mode 644; fi

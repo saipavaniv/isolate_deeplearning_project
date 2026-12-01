@@ -41,6 +41,25 @@ def test_blocks_cross_site_post(client):
     r = client.post('/api/analyze', headers={'Origin': 'https://evil.example'}, files={'file': ('x.jpg', b'\xff\xd8\xff', 'image/jpeg')})
     assert r.status_code == 403
 
+def test_allowed_front_end_origin_can_post(client):
+    # the GitHub Pages site is on the allow-list: not blocked as cross-site (the bogus file then fails on its own merits)
+    r = client.post('/api/analyze', headers={'Origin': 'https://pages.example'}, files={'file': ('x.jpg', b'MZ nope', 'image/jpeg')})
+    assert r.status_code == 415 and r.headers['access-control-allow-origin'] == 'https://pages.example'
+
+def test_cors_preflight_and_reads(client):
+    pre = client.options('/api/analyze', headers={'Origin': 'https://pages.example', 'Access-Control-Request-Method': 'POST',
+                                                  'Access-Control-Request-Headers': 'x-admin-token'})
+    assert pre.status_code == 200 and pre.headers['access-control-allow-origin'] == 'https://pages.example'
+    assert 'x-admin-token' in pre.headers['access-control-allow-headers'].lower()
+    ok = client.get('/api/meta', headers={'Origin': 'https://pages.example'})
+    assert ok.headers['access-control-allow-origin'] == 'https://pages.example' and 'access-control-allow-credentials' not in ok.headers
+
+def test_unlisted_origin_gets_no_cors(client):
+    r = client.get('/api/meta', headers={'Origin': 'https://evil.example'})
+    assert 'access-control-allow-origin' not in r.headers
+    pre = client.options('/api/analyze', headers={'Origin': 'https://evil.example', 'Access-Control-Request-Method': 'POST'})
+    assert 'access-control-allow-origin' not in pre.headers
+
 def test_unknown_and_traversal_ids(client):
     assert client.get('/api/items/does-not-exist-123/image').status_code == 404
     assert client.get('/api/items/..%2F..%2Fapp/image').status_code == 404

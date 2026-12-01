@@ -9,6 +9,7 @@ data:
   ISOLATE_RATE_ADMIN: "20"
   ISOLATE_MAX_UPLOAD_MB: "25"
   ISOLATE_MAX_QUEUED_PER_IP: "25"
+  ISOLATE_CORS_ORIGINS: "https://saipavaniv.github.io"   # the GitHub Pages front end (.github/workflows/pages.yml)
   REDIS_URL: redis://isolate-redis:6379/0
   ISOLATE_DATA_DIR: /srv/isolate/data
   OMP_NUM_THREADS: "2"
